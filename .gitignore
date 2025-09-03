@@ -1,0 +1,11 @@
+# Ignore the vendor Freqtrade repo completely
+freqtrade/
+
+# Ignore generated files
+*.gz
+__pycache__/
+
+# Ignore Freqtrade outputs
+user_data/backtest_results/
+user_data/results/
+user_data/logs/

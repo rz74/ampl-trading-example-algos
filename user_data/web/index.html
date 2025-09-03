@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>AMPL Algo Results</title>
+    <link rel="preconnect" href="https://cdn.jsdelivr.net" />
+    <script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+    <style>
+      body { font-family: system-ui, -apple-system, Segoe UI, Roboto, Arial; margin: 24px; background:#0b0f13; color:#e6eef7; }
+      .row { display: grid; grid-template-columns: 320px 1fr; gap: 16px; }
+      .card { background:#11161d; border:1px solid #1f2a37; border-radius:16px; padding:16px; box-shadow: 0 2px 8px rgba(0,0,0,.3); }
+      select, button { background:#0d1117; color:#e6eef7; border:1px solid #2a3542; border-radius:10px; padding:8px 10px; }
+      a { color:#7dd3fc; }
+      .kpi { display:grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 8px; }
+      .kpi div { background:#0d1117; border:1px solid #1f2a37; padding:12px; border-radius:12px; text-align:center; }
+      canvas { background:#0d1117; border:1px solid #1f2a37; border-radius:12px; padding:8px; }
+      footer { opacity:.7; margin-top:16px; font-size:12px; }
+    </style>
+  </head>
+  <body>
+    <h1>AMPL Algo — Results Browser</h1>
+    <div class="row">
+      <div class="card">
+        <h3>Filters</h3>
+        <div>
+          <label>Strategy</label><br/>
+          <select id="strategy"></select>
+        </div>
+        <div style="margin-top:10px;">
+          <label>Paramset</label><br/>
+          <select id="paramset"></select>
+        </div>
+        <div style="margin-top:10px;">
+          <button id="load">Load</button>
+        </div>
+        <div style="margin-top:18px;">
+          <small>Reads <code>../results/manifest.json</code>. Rebuild by running sweep.</small>
+        </div>
+      </div>
+      <div class="card">
+        <h3>Summary</h3>
+        <div class="kpi" id="kpi"></div>
+        <h3 style="margin-top:16px;">Equity Curve</h3>
+        <canvas id="chart" height="160"></canvas>
+        <footer>Static demo viewer. For a full web app with visitor-controlled sweeps, we’ll wire this to a backend job runner.</footer>
+      </div>
+    </div>
+    <script src="./app.js"></script>
+  </body>
+</html>

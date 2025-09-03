@@ -1,0 +1,6 @@
+{
+  "ema_fast": 12,
+  "ema_slow": 26,
+  "atr_len": 14,
+  "atr_stop_mult": 2.0
+}

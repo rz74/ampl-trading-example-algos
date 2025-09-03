@@ -1,0 +1,10 @@
+{
+  "max_open_trades": 1,
+  "stake_currency": "USDT",
+  "stake_amount": "unlimited",
+  "dry_run": true,
+  "exchange": {
+    "name": "binance",
+    "pair_whitelist": ["AMPL/USDT"]
+  }
+}
